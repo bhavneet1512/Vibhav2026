@@ -45,14 +45,14 @@ export default function SocialLinks() {
     "w-5 h-5 md:w-6 md:h-6 text-cyan-300";
 
   const wrapperClass =
-    "flex items-center justify-center w-12 h-12 rounded-full \
+    "flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full \
      bg-cyan-900/30 backdrop-blur-md border border-cyan-400/30 \
      shadow-[0_0_15px_rgba(34,211,238,0.6)] \
      hover:shadow-[0_0_30px_rgba(34,211,238,0.9)] \
      hover:scale-110 transition-all duration-300";
 
   return (
-    <div className={`flex items-center justify-center gap-4 mt-8 transition-all duration-500 ${
+    <div className={`fixed left-6 lg:left-8 top-1/2 transform -translate-y-1/2 z-50 flex flex-col items-center gap-4 sm:gap-6 pointer-events-auto transition-all duration-500 ${
       isVisible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
     }`}>
       

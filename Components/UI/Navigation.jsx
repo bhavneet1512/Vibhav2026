@@ -625,203 +625,133 @@ useEffect(() => {
       </div>
     </div>
   ) : (
-    <div
-      className={`fixed top-1 left-0 right-0 z-[9999] flex justify-between p-2 sm:p-3 backdrop:blur-sm backdrop:brightness-75 transition-custom transition-all ease-in-out duration-300 text-3xl sm:text-4xl font-orbitron    ${isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
-        }`}
-    >
+    <div className={`fixed inset-0 z-[9999] pointer-events-none transition-all duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}>
+      {/* Top Left - Yellow Logo */}
       <Link href="/">
-        <div className="pl-3 z-50">
-          <img src="/Assets/Yellow.png" className=" h-12"></img>
+        <div className="fixed top-4 left-6 lg:left-8 z-50 pointer-events-auto">
+          <img src="/Assets/Yellow.png" className="h-12 sm:h-14" />
         </div>
       </Link>
+
+      {/* Top Right - Nimbus Logo */}
+      <Link href="https://festnimbus.nith.ac.in">
+        <div className="fixed top-4 right-6 lg:right-8 z-50 pointer-events-auto">
+          <img src="/Assets/nimbusLogo.png" className="h-12 sm:h-14" />
+        </div>
+      </Link>
+
       <nav
         ref={navRef}
-        className={`fixed top-1 left-0 right-0 z-[9999] re mx-auto w-[95%] sm:w-[85%] md:w-[75%] lg:w-[70%] gap-x-2 gap-y-2 text-gray-200 rounded-[var(--border-radius--menu-wrapper)]  bg-[rgba(26,27,30,0.4)] bg-opacity-60 border  flex-col-reverse flex  max-sm:p-[5px] border-solid border-[#333333] border-opacity-55 transition-custom transition-all ease-in-out duration-300 max-w-[900px] shadow-2xl  ${isVisible
-          ? "translate-y-0 opacity-100"
-          : "-translate-y-full opacity-0"
-          } `}
+        className="fixed right-6 lg:right-8 top-1/2 transform -translate-y-1/2 z-[9999] pointer-events-auto flex flex-col gap-4 sm:gap-6 items-center"
       >
-        {ProjectVisible && (
-          <div className="relative z-40 max-w-full gap-x-3 sm:gap-x-6 gap-y-3 sm:gap-y-6 bg-cyan-400/15 border border-cyan-300/50 backdrop-blur-xl flex-col flex overflow-hidden p-3 sm:p-0 rounded-[12px] animateNav transition-custom hover:bg-purple-500/25">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-12 gap-y-6 justify-items-start my-4 sm:my-6 mx-auto w-fit max-w-full px-8">
-           {projects.map((item) => (
-  <Link
-    key={item.name}
-    href={item.href || "/"}
-    className="flex items-center gap-3 text-white no-underline hover:text-cyan-400 transition-all group w-full"
-    onClick={(e) => {
-      e.stopPropagation();
-      handleSubmenuClick();
-    }}
-  >
-    
-    <item.icon className="w-5 h-5 shrink-0 transition-colors group-hover:text-purple-500" />
-    
-   
-    <span className="text-[10px] sm:text-xs uppercase tracking-widest whitespace-nowrap font-orbitron">
-      {item.name}
-    </span>
-  </Link>
-))}
-            </div>
-          </div>
-        )}
-        {WorkVisible && (
-          <div className="max-w-full gap-x-3 sm:gap-x-6 gap-y-3 sm:gap-y-6 bg-cyan-400/15 border border-cyan-300/50 backdrop-blur-xl flex-col flex overflow-hidden p-3 sm:p-0 rounded-[12px] animateNav transition-custom hover:bg-purple-500/25">
-            <div className="grid-rows-[auto] grid-cols-[1fr_1fr] auto-cols-[1fr] justify-items-center grid my-3 sm:my-6 mx-3 sm:mx-6">
-              {ourwork.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  onClick={handleSubmenuClick}
-                  className="text-white text-center text-xs sm:text-sm leading-[142.857%] max-sm:leading-none no-underline  transition-all duration-[0.2s] ease-[ease-in-out]"
-                >
-                  <item.icon className="inline mx-2 sm:mx-4 w-4 sm:w-6 h-4 sm:h-6" />
-                  {item.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-        {TeamVisible && (
-          <div className="max-w-full gap-x-3 sm:gap-x-6 gap-y-3 sm:gap-y-6 bg-cyan-400/15 border border-cyan-300/50 backdrop-blur-xl flex-col flex overflow-hidden p-3 sm:p-0 rounded-[12px] animateNav transition-custom hover:bg-purple-500/25">
-            <div className="gap-x-2 sm:gap-x-4 gap-y-2 sm:gap-y-4 grid-rows-[auto] grid-cols-[1fr_1fr] auto-cols-[1fr] justify-items-center grid my-3 sm:my-6 mx-3 sm:mx-6">
-              {ourteam.map((item) => (
-                <Link
-                  onClick={handleSubmenuClick}
-                  key={item.name}
-                  href={item.href}
-                  className="text-white text-center text-xs sm:text-sm  leading-[142.857%] max-sm:leading-none no-underline  transition-all duration-[0.2s] ease-[ease-in-out]"
-                >
-                  <item.icon className="inline mx-2 sm:mx-4 w-4 sm:w-6 h-4 sm:h-6" />
-                  {item.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-        <div
-          className={`z-50 w-full flex gap-x-0 gap-y-2 rounded-[var(--border-radius--menu-link)] 
-    bg-cyan-400/15 border border-cyan-300/50 justify-evenly items-center overflow-auto p-1 max-sm:p-2 
-    transition-custom text-lg sm:text-xl md:text-2xl font-orbitron shadow-2xl shadow-cyan-400/20
- backdrop-blur-xl
-    ${isVisible ? "backdrop-blur-xl" : ""}`}
-        >
-
-        
-          <p
+          {/* PROJECT Icon Button with Tooltip */}
+          <button
             onClick={handleProjectClick}
-            className={`menuLink ${activeRoute.startsWith("/projects") ? "active" : ""}`}
+            className="group relative flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-cyan-900/30 border border-cyan-400/30 text-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.6)] hover:text-cyan-400 hover:bg-cyan-900/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.9)] hover:scale-110 transition-all duration-300"
+            title="Projects"
           >
-            <div className="group flex items-center gap-2 ">
-              <span
-                className={`text-xl sm:text-2xl md:text-3xl transition-opacity pb-[1px] ${activeRoute.startsWith("/projects/") || ProjectVisible
-                  ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-80"
-                  }`}
-              >
-                {"["}
-              </span>
-              <span className="flex items-center h-full leading-none text-[0.875rem] sm:text-[0.9375rem] md:text-[1rem] pt-[1px] transition-colors group-hover:text-purple-500">Projects</span>
-              <span
-                className={`text-xl sm:text-2xl md:text-3xl transition-opacity pb-[1px] ${activeRoute.startsWith("/projects/") || ProjectVisible
-                  ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-80"
-                  }`}
-              >
-                {"]"}
-              </span>
+            <Box className="w-5 h-5 sm:w-6 sm:h-6" />
+            <div className="absolute right-full mr-2 top-1/2 transform -translate-y-1/2 bg-cyan-900/95 border border-cyan-400/50 rounded-lg px-3 py-1.5 text-cyan-300 text-xs sm:text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+              PROJECTS
             </div>
-          </p>
+          </button>
 
-      
-          <p
+          {/* WORK Icon Button with Tooltip */}
+          <button
             onClick={handleWorkClick}
-            className={`menuLink ${activeRoute.startsWith("/work/") ? "active" : ""}`}
+            className="group relative flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-cyan-900/30 border border-cyan-400/30 text-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.6)] hover:text-cyan-400 hover:bg-cyan-900/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.9)] hover:scale-110 transition-all duration-300"
+            title="Work"
           >
-            <div className="group flex items-center gap-2">
-              <span
-                className={`text-xl sm:text-2xl md:text-3xl transition-opacity pb-[1px] ${activeRoute.startsWith("/work/") || WorkVisible
-                  ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-80"
-                  }`}
-              >
-                {"["}
-              </span>
-              <span className="flex items-center h-full leading-none pt-[1px] text-[0.875rem] sm:text-[0.9375rem] md:text-[1rem] transition-colors group-hover:text-purple-500">Work</span>
-              <span
-                className={`text-xl sm:text-2xl md:text-3xl transition-opacity pb-[1px] ${activeRoute.startsWith("/work/") || WorkVisible
-                  ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-80"
-                  }`}
-              >
-                {"]"}
-              </span>
+            <MdWork className="w-5 h-5 sm:w-6 sm:h-6" />
+            <div className="absolute right-full mr-2 top-1/2 transform -translate-y-1/2 bg-cyan-900/95 border border-cyan-400/50 rounded-lg px-3 py-1.5 text-cyan-300 text-xs sm:text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+              WORK
             </div>
-          </p>
+          </button>
 
-          <Link href="/" className={`menuLink ${location.pathname === "/" ? "active" : ""}`}>
-            <div className="group flex items-center gap-2">
-              <span
-                className={`text-xl sm:text-2xl md:text-3xl transition-opacity pb-[1px] ${location.pathname === "/" ? "opacity-100" : "opacity-0 group-hover:opacity-80 "
-                  }`}
-              >
-                {"["}
-              </span>
-              <span className="flex items-center h-full leading-none pt-[1px] text-[0.875rem] sm:text-[0.9375rem] md:text-[1rem] transition-colors group-hover:text-purple-500">Home</span>
-              <span
-                className={`text-xl sm:text-2xl md:text-3xl transition-opacity pb-[1px] ${location.pathname === "/" ? "opacity-100" : "opacity-0 group-hover:opacity-80"
-                  }`}
-              >
-                {"]"}
-              </span>
-            </div>
-          </Link>
-
-          
-          <p
-            onClick={handleTeamClick}
-            className={`menuLink ${activeRoute.startsWith("/team") ? "active" : ""}`}
-          >
-            <div className="group flex items-center gap-2">
-              <span
-                className={`text-xl sm:text-2xl md:text-3xl transition-opacity pb-[1px] ${activeRoute.startsWith("/team/") || TeamVisible
-                  ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-80"
-                  }`}
-              >
-                {"["}
-              </span>
-              <span className="flex items-center h-full leading-none pt-[1px] text-[0.875rem] sm:text-[0.9375rem] md:text-[1rem] transition-colors group-hover:text-purple-500">Team</span>
-              <span
-                className={`text-xl sm:text-2xl md:text-3xl transition-opacity pb-[1px] ${activeRoute.startsWith("/team/") || TeamVisible
-                  ? "opacity-100"
-                  : "opacity-0 group-hover:opacity-80"
-                  }`}
-              >
-                {"]"}
-              </span>
-            </div>
-          </p>
-
-        
-          <Link href="/" scroll={false}>
-            <p onClick={scrollToBottom} className="menuLink">
-              <div className="group flex items-center gap-2">
-                <span className="text-3xl opacity-0 group-hover:opacity-80 pb-[1px]">{"["}</span>
-                <span className="flex items-center h-full leading-none pt-[1px] text-[1rem] transition-colors group-hover:text-purple-500">Contact</span>
-                <span className="text-3xl opacity-0 group-hover:opacity-80 pb-[1px]">{"]"}</span>
+          {/* HOME Icon Button with Tooltip */}
+          <Link href="/">
+            <button className="group relative flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-cyan-900/30 border border-cyan-400/30 text-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.6)] hover:text-cyan-400 hover:bg-cyan-900/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.9)] hover:scale-110 transition-all duration-300"
+            title="Home">
+              <Home className="w-5 h-5 sm:w-6 sm:h-6" />
+              <div className="absolute right-full mr-2 top-1/2 transform -translate-y-1/2 bg-cyan-900/95 border border-cyan-400/50 rounded-lg px-3 py-1.5 text-cyan-300 text-xs sm:text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                HOME
               </div>
-            </p>
+            </button>
           </Link>
-        </div>
 
+          {/* TEAM Icon Button with Tooltip */}
+          <button
+            onClick={handleTeamClick}
+            className="group relative flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-cyan-900/30 border border-cyan-400/30 text-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.6)] hover:text-cyan-400 hover:bg-cyan-900/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.9)] hover:scale-110 transition-all duration-300"
+            title="Team"
+          >
+            <RiTeamLine className="w-5 h-5 sm:w-6 sm:h-6" />
+            <div className="absolute right-full mr-2 top-1/2 transform -translate-y-1/2 bg-cyan-900/95 border border-cyan-400/50 rounded-lg px-3 py-1.5 text-cyan-300 text-xs sm:text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+              TEAM
+            </div>
+          </button>
+
+          {/* CONTACT Icon Button with Tooltip */}
+          <button
+            onClick={scrollToBottom}
+            className="group relative flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full bg-cyan-900/30 border border-cyan-400/30 text-cyan-300 shadow-[0_0_15px_rgba(34,211,238,0.6)] hover:text-cyan-400 hover:bg-cyan-900/50 hover:shadow-[0_0_30px_rgba(34,211,238,0.9)] hover:scale-110 transition-all duration-300"
+            title="Contact"
+          >
+            <Mail className="w-5 h-5 sm:w-6 sm:h-6" />
+            <div className="absolute right-full mr-2 top-1/2 transform -translate-y-1/2 bg-cyan-900/95 border border-cyan-400/50 rounded-lg px-3 py-1.5 text-cyan-300 text-xs sm:text-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+              CONTACT
+            </div>
+          </button>
+
+        {/* Dropdowns */}
+        {ProjectVisible && (
+          <div className="bg-cyan-400/15 border border-cyan-300/50 rounded-xl p-3 sm:p-4 backdrop-blur-xl shadow-2xl shadow-cyan-400/20 flex flex-col gap-2 sm:gap-3 pointer-events-auto w-fit">
+            {projects.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="text-[10px] sm:text-xs text-gray-300 hover:text-cyan-400 transition-colors flex items-center gap-1.5 sm:gap-2 no-underline"
+                onClick={handleSubmenuClick}
+              >
+                <item.icon className="w-3 h-3 sm:w-4 sm:h-4 transition-colors group-hover:text-purple-500" />
+                <span className="whitespace-nowrap">{item.name}</span>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {WorkVisible && (
+          <div className="bg-cyan-400/15 border border-cyan-300/50 rounded-xl p-3 sm:p-4 backdrop-blur-xl shadow-2xl shadow-cyan-400/20 flex flex-col gap-2 sm:gap-3 pointer-events-auto w-fit">
+            {ourwork.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="text-[10px] sm:text-xs text-gray-300 hover:text-cyan-400 transition-colors flex items-center gap-1.5 sm:gap-2 no-underline"
+                onClick={handleSubmenuClick}
+              >
+                <item.icon className="w-3 h-3 sm:w-4 sm:h-4" />
+                <span className="whitespace-nowrap">{item.name}</span>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {TeamVisible && (
+          <div className="bg-cyan-400/15 border border-cyan-300/50 rounded-xl p-3 sm:p-4 backdrop-blur-xl shadow-2xl shadow-cyan-400/20 flex flex-col gap-2 sm:gap-3 pointer-events-auto w-fit">
+            {ourteam.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                className="text-[10px] sm:text-xs text-gray-300 hover:text-cyan-400 transition-colors flex items-center gap-1.5 sm:gap-2 no-underline"
+                onClick={handleSubmenuClick}
+              >
+                <item.icon className="w-3 h-3 sm:w-4 sm:h-4" />
+                <span className="whitespace-nowrap">{item.name}</span>
+              </Link>
+            ))}
+          </div>
+        )}
       </nav>
-      <Link href="https://festnimbus.nith.ac.in">
-        <div className="pr-5 z-50">
-          <img src="/Assets/nimbusLogo.png" className="h-12"></img>
-        </div>
-      </Link>
     </div>
   );
 }
