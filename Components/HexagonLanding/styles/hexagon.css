@@ -1,0 +1,225 @@
+/* Hexagon Landing Page Styles */
+
+.hexagon-hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a0f2e 50%, #2d0f3d 100%);
+}
+
+.hexagon-canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.hexagon-background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 5;
+  opacity: 0.9;
+}
+
+.hexagon-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 217, 255, 0.05) 0%,
+    rgba(217, 70, 239, 0.05) 100%
+  );
+  z-index: 8;
+  pointer-events: none;
+}
+
+.hexagon-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  text-align: center;
+  color: white;
+  pointer-events: none;
+}
+
+.hexagon-logo {
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+  z-index: 25;
+  position: relative;
+}
+
+.hexagon-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 15px rgba(217, 70, 239, 0.3);
+}
+
+.hexagon-subtitle {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+.hexagon-tagline {
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+  color: rgba(0, 217, 255, 0.9);
+  margin-bottom: 1rem;
+}
+
+.hexagon-hindi-text {
+  font-size: 1rem;
+  letter-spacing: 1px;
+  color: rgba(217, 70, 239, 0.8);
+  margin-bottom: 2rem;
+}
+
+/* Navigation hexagons positioning */
+.hexagon-nav-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.hexagon-nav-item {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(217, 70, 239, 0.2));
+  border: 2px solid rgba(0, 217, 255, 0.5);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+}
+
+.hexagon-nav-item:hover {
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.4), rgba(217, 70, 239, 0.4));
+  border-color: rgba(0, 217, 255, 0.8);
+  box-shadow: 0 0 30px rgba(0, 217, 255, 0.6), 0 0 20px rgba(217, 70, 239, 0.4);
+  transform: scale(1.1);
+}
+
+/* Photo Gallery Section */
+.photo-gallery-section {
+  position: relative;
+  width: 100%;
+  min-height: 200vh;
+  background: #000;
+  z-index: 30;
+}
+
+.gallery-canvas-container {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 30;
+}
+
+.gallery-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+  text-align: center;
+  color: white;
+  pointer-events: none;
+}
+
+.gallery-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+/* Hexagon image card styling */
+.hexagon-image-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hexagon-clip-mask {
+  clip-path: polygon(
+    50% 0%,
+    100% 25%,
+    100% 75%,
+    50% 100%,
+    0% 75%,
+    0% 25%
+  );
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hexagon-logo {
+    font-size: 2.5rem;
+  }
+
+  .hexagon-title {
+    font-size: 2rem;
+  }
+
+  .hexagon-subtitle {
+    font-size: 1rem;
+  }
+
+  .gallery-title {
+    font-size: 2rem;
+  }
+}
+
+/* Glow effects */
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(0, 217, 255, 0.8);
+  }
+}
+
+.hexagon-glow {
+  animation: glow 2s ease-in-out infinite;
+}

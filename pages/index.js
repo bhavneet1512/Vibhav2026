@@ -4,13 +4,17 @@ import Head from "next/head";
 import Layout from "../Components/UI/Layout";
 import FAQs from "../Components/UI/FAQs";
 import Contact from "../Components/Contact";
-import LandingPage from "../Components/LandingPage";
+import HexagonContent from "../Components/HexagonLanding/HexagonContent";
+import PhotoGallerySection from "../Components/HexagonLanding/PhotoGallerySection";
 import CC from "../Components/CC";
 import Gallery from "../Components/Gallery";
 import AboutUs from "../Components/AboutUs";
 import GameSection from "../Components/GameSection";
+import { useScrollProgress } from "../Components/HexagonLanding/hooks/useScrollProgress";
 
 export default function Home() {
+  const { scrollProgress } = useScrollProgress();
+
   return (
     <>
       <Head>
@@ -29,39 +33,14 @@ export default function Home() {
       <main>
         <Layout>
           <div className="flex flex-col">
+            {/* New Hexagon Landing Section */}
+            <HexagonContent />
 
-    
-            <section
-              id="home"
-              className="relative h-screen w-full overflow-hidden"
-            >
-          
-              <img
-                src="/Assets/purpleNeoncity.png"
-                alt="Background"
-                className="absolute inset-0 w-full h-full object-cover -z-10"
-              />
+            {/* Photo Gallery with 3D Hexagons */}
+            <PhotoGallerySection scrollProgress={scrollProgress} />
 
-              {/* <video
-              src="/Assets/rain.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="absolute inset-0 w-full h-full object-cover -z-10"
-            /> */}
-
-           
-              {/* <div className="absolute inset-0 bg-black/40 z-10" /> */}
-
-       
-              <div className="relative z-20">
-                <LandingPage />
-              </div>
-            </section>
-
-        
-            <section>
+            {/* Rest of the sections */}
+            <section className="bg-gray-900">
               <AboutUs />
               <Gallery />
               <CC />
@@ -69,7 +48,6 @@ export default function Home() {
               <FAQs />
               <Contact />
             </section>
-
           </div>
         </Layout>
       </main>
